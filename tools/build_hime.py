@@ -54,7 +54,7 @@ def month(y,mo,start_day=1):
 import zoneinfo, json as _json, os as _os
 JST=zoneinfo.ZoneInfo('Asia/Tokyo')
 NOW=dt.datetime.now(JST)
-WEEK={'img':'','start':'2026-11-23','end':'2026-11-29','label':'11/23（月）〜11/29（日）'}
+WEEK={'img':'','start':'2026-11-30','end':'2026-12-06','label':'11/30（月）〜12/6（日）'}
 SR='https://www.showroom-live.com/r/d76e710150328'
 jsev=[dict(date=r['date'],start=r.get('start'),end=r.get('end'),time=r['time'],short=r['short'],kind=r['kind'],
   post=(r['post'] if r['post'].startswith('http') else P+r['post']) if r['post'] else '') for r in EV]
@@ -192,7 +192,7 @@ doc=f'''<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <p class="cap">※配信はSHOWROOM（外部サイト/アプリ）で開きます。このアプリ内では再生できません。</p></section>
 <section class="plaque"><h2>This Week</h2><ul class="week">{week_rows()}</ul>
 <p class="cap">終了時刻は告知があるものだけ表示（17歳のため配信は22:00まで）。各予定をタップで告知ポスト。</p></section>
-{week_card}<section class="plaque"><details><summary>📅 月カレンダー・一覧を開く</summary>{month(2026,10)}{month(2026,11)}</details></section>
+{week_card}<section class="plaque"><details><summary>📅 月カレンダー・一覧を開く</summary>{month(2026,10)}{month(2026,11)}{month(2026,12)}</details></section>
 <section class="plaque"><h2>Links</h2>
 <div class="row"><a class="btn" href="https://x.com/KOHAKU_HIRAETH" target="_blank" rel="noopener">𝕏 公式X</a><a class="btn" href="hime_showroom.ics">🗓️ カレンダー登録</a></div>
 <button class="btn" style="width:100%;font-family:inherit" onclick="location.reload()">🔄 最新に更新</button>
@@ -210,7 +210,7 @@ manifest=dict(name='ひめ配信 – 姫咲こはく SHOWROOM',short_name='ひ�
          dict(src='assets/icon-512-maskable.png',sizes='512x512',type='image/png',purpose='maskable')])
 _json.dump(manifest,open('hime-showroom-calendar/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open('hime-showroom-calendar/sw.js','w').write('''// network-first; cache only as offline fallback. No push.
-const C='hime-v11';
+const C='hime-v12';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
