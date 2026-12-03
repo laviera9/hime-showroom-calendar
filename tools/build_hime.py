@@ -157,6 +157,7 @@ var n=jstNow(),el=document.getElementById('next'),WD='日月火水木金土';
 document.querySelectorAll('.week li').forEach(function(li){var d=li.getAttribute('data-date');if(d===n.date)li.classList.add('today');else if(d<n.date)li.classList.add('past')});
 var best=null,live=null,tbd=null;
 EV.forEach(function(e){if(e.kind!=='SHOWROOM'&&e.kind!=='TIKTOK')return;
+ if((e.time&&e.time.indexOf('お休み')>=0)||(e.short&&e.short.indexOf('お休み')>=0))return;
  if(!e.start){if(e.date>=n.date&&(!tbd||e.date<tbd.date))tbd=e;return}
  var s=m(e.start),end=e.end?m(e.end):Math.min(s+60,22*60);
  if(e.date===n.date&&s<=n.min&&n.min<end){live=e;return}
@@ -210,7 +211,7 @@ manifest=dict(name='ひめ配信 – 姫咲こはく SHOWROOM',short_name='ひ�
          dict(src='assets/icon-512-maskable.png',sizes='512x512',type='image/png',purpose='maskable')])
 _json.dump(manifest,open('hime-showroom-calendar/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open('hime-showroom-calendar/sw.js','w').write('''// network-first; cache only as offline fallback. No push.
-const C='hime-v12';
+const C='hime-v13';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
