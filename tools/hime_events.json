@@ -408,5 +408,82 @@
   "kind": "SHOWROOM",
   "ticket": "https://www.showroom-live.com/r/d76e710150328",
   "post": "2129185438938333319"
+ },
+ {
+  "date": "2026-12-07",
+  "short": "SHOWROOM配信",
+  "time": "8:00〜",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2129577555594506397",
+  "start": "08:00"
+ },
+ {
+  "date": "2026-12-08",
+  "short": "SHOWROOM配信",
+  "time": "8:00〜",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2129577555594506397",
+  "start": "08:00"
+ },
+ {
+  "date": "2026-12-09",
+  "short": "SHOWROOM配信",
+  "time": "8:00 または 17:00",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2129577555594506397"
+ },
+ {
+  "date": "2026-12-09",
+  "short": "ライブ（Zirco Tokyo）",
+  "time": "",
+  "venue": "Zirco Tokyo",
+  "kind": "LIVE",
+  "ticket": "",
+  "post": "2129576646902690167"
+ },
+ {
+  "date": "2026-12-10",
+  "short": "SHOWROOM配信",
+  "time": "21:15〜",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2129577555594506397",
+  "start": "21:15"
+ },
+ {
+  "date": "2026-12-11",
+  "short": "SHOWROOM配信",
+  "time": "8:00〜",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2129577555594506397",
+  "start": "08:00"
+ },
+ {
+  "date": "2026-12-12",
+  "short": "SHOWROOM配信",
+  "time": "8:00〜",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2129577555594506397",
+  "start": "08:00"
+ },
+ {
+  "date": "2026-12-13",
+  "short": "SHOWROOM配信",
+  "time": "未定",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2129577555594506397"
  }
 ]
