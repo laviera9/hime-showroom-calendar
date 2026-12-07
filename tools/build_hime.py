@@ -211,7 +211,7 @@ manifest=dict(name='ひめ配信 – 姫咲こはく SHOWROOM',short_name='ひ�
          dict(src='assets/icon-512-maskable.png',sizes='512x512',type='image/png',purpose='maskable')])
 _json.dump(manifest,open('hime-showroom-calendar/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open('hime-showroom-calendar/sw.js','w').write('''// network-first; cache only as offline fallback. No push.
-const C='hime-v15';
+const C='hime-v16';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
@@ -250,3 +250,9 @@ for i,r in enumerate(EV):
     L+=['DTSTAMP:'+stamp,f"UID:hime-sr-{r['date']}-{i}@laviera9.github.io",'DESCRIPTION:'+esc('\n'.join(desc)),'LOCATION:'+esc(r['venue']),'END:VEVENT']
 L.append('END:VCALENDAR')
 open('hime-showroom-calendar/hime_showroom.ics','w',newline='').write('\r\n'.join(fold(x) for x in L)+'\r\n')
+
+# ===== オーナー専用「更新」ボタン（HIRAETH と同じワンタップ方式）=====
+# tools/owner_refresh/ の CSS / HTML / JS を index.html に入れ、version.json を書く（冪等）。
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'owner_refresh', 'inject_owner_refresh.py'),
+         _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'hime-showroom-calendar')], check=True)
