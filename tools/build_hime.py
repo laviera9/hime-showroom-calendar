@@ -164,7 +164,10 @@ EV.forEach(function(e){if(e.kind!=='SHOWROOM'&&e.kind!=='TIKTOK')return;
  if(e.date>n.date||(e.date===n.date&&s>n.min)){if(!best||e.date<best.date||(e.date===best.date&&s<m(best.start)))best=e}});
 function fmt(d){return (+d.slice(5,7))+'/'+(+d.slice(8))+'('+WD[new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8))).getUTCDay()]+')'}
 var e=live||best,h='';
-if(e){h='<div class="lbl">'+(live?'配信中かも（予定時間内）':'次の配信')+'</div><div class="when">'+fmt(e.date)+' '+e.start+'〜</div><div class="what">'+e.short+'</div>'+
+if(!live&&tbd&&(!best||tbd.date<best.date)){h='<div class="lbl">次の配信</div><div class="when">'+fmt(tbd.date)+'</div><div class="what">'+tbd.short+'</div>'+
+ '<div class="note">時間未定（'+tbd.time+'）'+(tbd.post?'　<a href="'+tbd.post+'" target="_blank" rel="noopener">告知ポスト</a>':'')+'</div>';
+ if(best)h+='<div class="note">※その次は '+fmt(best.date)+' '+best.start+'〜</div>'}
+else if(e){h='<div class="lbl">'+(live?'配信中かも（予定時間内）':'次の配信')+'</div><div class="when">'+fmt(e.date)+' '+e.start+'〜</div><div class="what">'+e.short+'</div>'+
  '<div class="note">終了時刻：'+(e.end?e.end:'未定')+'　/　日本時間'+(e.post?'　<a href="'+e.post+'" target="_blank" rel="noopener">告知ポスト</a>':'')+'</div>';
  if(tbd&&tbd.date<e.date)h+='<div class="note">※'+fmt(tbd.date)+'は時間未発表（'+tbd.time+'）</div>'}
 else if(tbd){h='<div class="lbl">次の配信</div><div class="when">'+fmt(tbd.date)+'</div><div class="what">時間未発表（'+tbd.time+'）</div>'}
