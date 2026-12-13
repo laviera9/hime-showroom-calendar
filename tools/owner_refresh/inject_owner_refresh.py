@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SW_VERSION = "hime-v19"
+SW_VERSION = "hime-v20"
 
 
 def build_from_footer(s):
