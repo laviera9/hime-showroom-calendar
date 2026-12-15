@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SW_VERSION = "hime-v21"
+SW_VERSION = "hime-v22"
 
 
 def build_from_footer(s):
@@ -45,11 +45,11 @@ def inject(repo):
         s = s.replace(old_btn, new_btn, 1)
     assert new_btn in s
 
-    # 4) オーナー専用ボタン（Links セクションの最後）
+    # 4) オーナー専用ボタン（プロフィールカードの直下、Next カードの前。HIRAETH と同じく上部に表示）
     s = re.sub(r'\n?<!--OWNER-TOOLS-->.*?<!--/OWNER-TOOLS-->', '', s, flags=re.S)
-    anchor = "（カレンダー登録した場合の通知は各アプリで設定）</p>"
+    anchor = '<section class="plaque"><h2>Next</h2>'
     assert s.count(anchor) == 1
-    s = s.replace(anchor, anchor + "\n" + tools, 1)
+    s = s.replace(anchor, tools + "\n" + anchor, 1)
 
     # 5) footer の最終更新に id
     if 'id="last-updated"' not in s:

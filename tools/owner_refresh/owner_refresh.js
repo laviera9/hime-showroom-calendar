@@ -196,8 +196,17 @@
     try { localStorage.setItem(OWNER_FLAG, "1"); } catch (e) {}
     showOwner(true);
   }
+  // HIRAETH カレンダー（同じ laviera9.github.io）でオーナー登録済みの端末は、ひめ側でもオーナーとして扱う。
+  // 「この端末のオーナー設定を解除」を押した場合は "0" を保存し、HIRAETH 側の登録があっても表示しない。
+  var HIRAETH_OWNER_FLAG = "hiraethCalendar.owner";
+  var HIRAETH_TOKEN_KEY = "hiraethCalendar.ghToken";
   try {
-    if (localStorage.getItem(OWNER_FLAG) === "1") showOwner(true);
+    var own = localStorage.getItem(OWNER_FLAG);
+    if (own === "1") {
+      showOwner(true);
+    } else if (own !== "0" && localStorage.getItem(HIRAETH_OWNER_FLAG) === "1") {
+      activateOwner();
+    }
   } catch (e) {}
 
   var ownerParam = new URLSearchParams(location.search).get("owner");
@@ -211,7 +220,16 @@
   }
 
   function readToken() {
-    try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; }
+    try {
+      var t = localStorage.getItem(TOKEN_KEY) || "";
+      if (!t) {
+        // ひめ用トークンが無ければ HIRAETH 用トークンを流用（両方のリポジトリに権限がある場合）。
+        // 権限が無ければ API が 401/403/404 を返し、従来の issue 画面に切り替わる。
+        t = localStorage.getItem(HIRAETH_TOKEN_KEY) || "";
+        if (t) localStorage.setItem(TOKEN_KEY, t);
+      }
+      return t;
+    } catch (e) { return ""; }
   }
   function writeToken(v) {
     try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {}
@@ -311,7 +329,7 @@
   if (clearLink) {
     clearLink.addEventListener("click", function (e) {
       e.preventDefault();
-      try { localStorage.removeItem(OWNER_FLAG); } catch (err) {}
+      try { localStorage.setItem(OWNER_FLAG, "0"); } catch (err) {}
       clearToken();
       showOwner(false);
     });
