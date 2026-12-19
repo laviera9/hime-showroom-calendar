@@ -505,12 +505,14 @@
  },
  {
   "date": "2026-12-16",
-  "short": "SHOWROOM配信（お休み）",
-  "time": "お休み",
+  "short": "SHOWROOM配信（復活・実施）",
+  "time": "21:17頃〜22:00頃",
   "venue": "SHOWROOM",
   "kind": "SHOWROOM",
   "ticket": "https://www.showroom-live.com/r/d76e710150328",
-  "post": "2132974895160311844"
+  "post": "2133174594974711948",
+  "start": "21:17",
+  "end": "22:00"
  },
  {
   "date": "2026-12-17",
