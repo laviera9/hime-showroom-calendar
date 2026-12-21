@@ -573,5 +573,23 @@
   "kind": "LIVE",
   "ticket": "https://tiget.net/events/542100",
   "post": "2134656451209834542"
+ },
+ {
+  "date": "2026-12-22",
+  "short": "SHOWROOM配信（お休み）",
+  "time": "お休み",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2135031773411385560"
+ },
+ {
+  "date": "2026-12-23",
+  "short": "SHOWROOM配信（夜・時間未定）",
+  "time": "夜",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2135031773411385560"
  }
 ]
