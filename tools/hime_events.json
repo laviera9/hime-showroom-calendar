@@ -585,11 +585,50 @@
  },
  {
   "date": "2026-12-23",
-  "short": "SHOWROOM配信（夜・時間未定）",
-  "time": "夜",
+  "short": "SHOWROOM配信（本人告知）",
+  "time": "21:15〜",
+  "start": "21:15",
   "venue": "SHOWROOM",
   "kind": "SHOWROOM",
   "ticket": "https://www.showroom-live.com/r/d76e710150328",
-  "post": "2135031773411385560"
+  "post": "2135350571729395917"
+ },
+ {
+  "date": "2026-12-24",
+  "short": "SHOWROOM配信（本人告知）",
+  "time": "8:00〜",
+  "start": "08:00",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2135350571729395917"
+ },
+ {
+  "date": "2026-12-25",
+  "short": "SHOWROOM配信（時間未定・本人告知）",
+  "time": "未定（多分夜かも）",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2135350571729395917"
+ },
+ {
+  "date": "2026-12-26",
+  "short": "SHOWROOM配信（本人告知）",
+  "time": "21:15〜",
+  "start": "21:15",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2135350571729395917"
+ },
+ {
+  "date": "2026-12-27",
+  "short": "SHOWROOM配信（時間未定・本人告知）",
+  "time": "未定（ライブ終わりすぐかも）",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2135350571729395917"
  }
 ]
