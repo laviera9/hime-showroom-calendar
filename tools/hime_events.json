@@ -605,12 +605,13 @@
  },
  {
   "date": "2026-12-25",
-  "short": "SHOWROOM配信（時間未定・本人告知）",
-  "time": "未定（20:00くらいかな）",
+  "short": "SHOWROOM配信（本人告知）",
+  "time": "20:30〜",
   "venue": "SHOWROOM",
   "kind": "SHOWROOM",
   "ticket": "https://www.showroom-live.com/r/d76e710150328",
-  "post": "2136237845463577042"
+  "post": "2136418183531913633",
+  "start": "20:30"
  },
  {
   "date": "2026-12-26",
