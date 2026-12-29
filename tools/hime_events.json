@@ -615,13 +615,13 @@
  },
  {
   "date": "2026-12-26",
-  "short": "SHOWROOM配信（本人告知）",
+  "short": "SHOWROOM配信（本人告知・実施）",
   "time": "21:15〜",
   "start": "21:15",
   "venue": "SHOWROOM",
   "kind": "SHOWROOM",
   "ticket": "https://www.showroom-live.com/r/d76e710150328",
-  "post": "2135350571729395917"
+  "post": "2136747044916379729"
  },
  {
   "date": "2026-12-27",
@@ -631,5 +631,25 @@
   "kind": "SHOWROOM",
   "ticket": "https://www.showroom-live.com/r/d76e710150328",
   "post": "2135350571729395917"
+ },
+ {
+  "date": "2026-12-28",
+  "short": "SHOWROOM配信（本人告知・実施）",
+  "time": "21:15〜",
+  "start": "21:15",
+  "venue": "SHOWROOM",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2137492907087331574"
+ },
+ {
+  "date": "2026-12-30",
+  "short": "配信（本人告知・媒体は投稿に記載なし）",
+  "time": "8:00〜",
+  "start": "08:00",
+  "venue": "未記載",
+  "kind": "SHOWROOM",
+  "ticket": "https://www.showroom-live.com/r/d76e710150328",
+  "post": "2137912861494288677"
  }
 ]
