@@ -1,7 +1,7 @@
 import json, calendar, datetime as dt, html
 from urllib.parse import quote
 P='https://x.com/KOHAKU_HIRAETH/status/'
-HOL={'2026-11-03':'文化の日','2026-11-23':'勤労感謝の日'}
+HOL={'2027-01-01':'元日','2026-11-03':'文化の日','2026-11-23':'勤労感謝の日'}
 import zoneinfo
 TODAY=dt.datetime.now(zoneinfo.ZoneInfo('Asia/Tokyo')).date()
 EV=json.load(open('hime_events.json'))
@@ -43,7 +43,7 @@ def month(y,mo,start_day=1):
     out.append('</div><ol class="list">')
     for ds in sorted(ev_by):
         d=dt.date.fromisoformat(ds)
-        if d.month!=mo: continue
+        if d.month!=mo or d.year!=y: continue
         wdx=(d.weekday()+1)%7
         cl='sun' if (wdx==0 or ds in HOL) else ('sat' if wdx==6 else '')
         hol=f'<span class="hol">{HOL[ds]}</span>' if ds in HOL else ''
@@ -54,7 +54,7 @@ def month(y,mo,start_day=1):
 import zoneinfo, json as _json, os as _os
 JST=zoneinfo.ZoneInfo('Asia/Tokyo')
 NOW=dt.datetime.now(JST)
-WEEK={'img':'','start':'2026-12-21','end':'2026-12-27','label':'12/21（月）〜12/27（日）'}
+WEEK={'img':'','start':'2026-12-28','end':'2027-01-03','label':'12/28（月）〜1/3（日）'}
 SR='https://www.showroom-live.com/r/d76e710150328'
 jsev=[dict(date=r['date'],start=r.get('start'),end=r.get('end'),time=r['time'],short=r['short'],kind=r['kind'],
   post=(r['post'] if r['post'].startswith('http') else P+r['post']) if r['post'] else '') for r in EV]
@@ -196,7 +196,7 @@ doc=f'''<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <p class="cap">※配信はSHOWROOM（外部サイト/アプリ）で開きます。このアプリ内では再生できません。</p></section>
 <section class="plaque"><h2>This Week</h2><ul class="week">{week_rows()}</ul>
 <p class="cap">終了時刻は告知があるものだけ表示（17歳のため配信は22:00まで）。各予定をタップで告知ポスト。</p></section>
-{week_card}<section class="plaque"><details><summary>📅 月カレンダー・一覧を開く</summary>{month(2026,10)}{month(2026,11)}{month(2026,12)}</details></section>
+{week_card}<section class="plaque"><details><summary>📅 月カレンダー・一覧を開く</summary>{month(2026,10)}{month(2026,11)}{month(2026,12)}{month(2027,1)}</details></section>
 <section class="plaque"><h2>Links</h2>
 <div class="row"><a class="btn" href="https://x.com/KOHAKU_HIRAETH" target="_blank" rel="noopener">𝕏 公式X</a><a class="btn" href="hime_showroom.ics">🗓️ カレンダー登録</a></div>
 <button class="btn" style="width:100%;font-family:inherit" onclick="location.reload()">🔄 最新に更新</button>
@@ -214,7 +214,7 @@ manifest=dict(name='ひめ配信 – 姫咲こはく SHOWROOM',short_name='ひ�
          dict(src='assets/icon-512-maskable.png',sizes='512x512',type='image/png',purpose='maskable')])
 _json.dump(manifest,open('hime-showroom-calendar/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open('hime-showroom-calendar/sw.js','w').write('''// network-first; cache only as offline fallback. No push.
-const C='hime-v35';
+const C='hime-v36';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
